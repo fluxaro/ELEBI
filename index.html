@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Elebi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c4001d;--dark:#7a0012;--soft:#fff3f4;--ink:#3a0a10}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--soft);color:var(--ink);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.logo,.serif{font-family:'Playfair Display',Georgia,serif}
+a{color:inherit;text-decoration:none}
+
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 6%;font-size:14px;position:relative;z-index:5}
+nav .links{display:flex;gap:22px}
+nav .links a:hover{color:var(--red)}
+.logo{font-size:30px;font-weight:700}
+.logo i{color:var(--red)}
+nav .right{text-align:right;font-style:italic;color:var(--red)}
+
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:20px;text-align:center;background:radial-gradient(circle at 50% 45%,#fff 0%,var(--soft) 70%)}
+.happy{letter-spacing:12px;text-transform:uppercase;color:var(--dark);font-size:14px;animation:up 1s both}
+.stage{position:relative;width:100%;display:flex;justify-content:center;align-items:center}
+h1{position:absolute;top:38%;width:100%;font-size:clamp(58px,16vw,220px);color:var(--red);letter-spacing:.06em;line-height:1;animation:up 1.2s both}
+.bouquet{position:relative;z-index:2;width:min(300px,70vw);filter:drop-shadow(0 25px 25px rgba(122,0,18,.3));animation:float 5s ease-in-out infinite}
+.name{font-size:clamp(34px,7vw,56px);font-style:italic;color:var(--dark)}
+.btn{display:inline-block;margin-top:16px;padding:14px 34px;border-radius:40px;background:var(--red);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(196,0,29,.35);transition:.3s;animation:beat 2s infinite}
+.btn:hover{background:var(--dark)}
+
+.petal{position:fixed;top:-60px;width:26px;height:32px;background:linear-gradient(135deg,#ff4d63,#9e0017);border-radius:80% 0 70% 50%;pointer-events:none;z-index:10;animation:fall linear infinite;opacity:.85}
+.petal:nth-of-type(1){left:4%;animation-duration:11s;width:42px;height:50px;filter:blur(3px)}
+.petal:nth-of-type(2){left:16%;animation-duration:15s;animation-delay:-4s}
+.petal:nth-of-type(3){left:29%;animation-duration:19s;animation-delay:-11s;width:16px;height:20px}
+.petal:nth-of-type(4){left:44%;animation-duration:14s;animation-delay:-8s;width:18px;height:22px}
+.petal:nth-of-type(5){left:61%;animation-duration:17s;animation-delay:-2s}
+.petal:nth-of-type(6){left:73%;animation-duration:12s;animation-delay:-9s;width:20px;height:25px}
+.petal:nth-of-type(7){left:85%;animation-duration:16s;animation-delay:-6s;width:48px;height:56px;filter:blur(4px)}
+.petal:nth-of-type(8){left:94%;animation-duration:13s;animation-delay:-1s}
+
+section{padding:80px 6%;text-align:center}
+h2{font-size:clamp(28px,5vw,44px);color:var(--dark);margin-bottom:10px}
+
+.pick{position:absolute;opacity:0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0}
+.chips label{padding:11px 22px;border:1px solid #f0c2c8;background:#fff;border-radius:30px;cursor:pointer;transition:.3s}
+.chips label:hover{transform:translateY(-3px)}
+.panel{display:none;max-width:860px;margin:0 auto;animation:up .6s both}
+#p1:checked~.chips label[for=p1],#p2:checked~.chips label[for=p2],#p3:checked~.chips label[for=p3]{background:var(--red);color:#fff;border-color:var(--red)}
+#p1:focus-visible~.chips label[for=p1],#p2:focus-visible~.chips label[for=p2],#p3:focus-visible~.chips label[for=p3]{outline:3px solid var(--ink)}
+#p1:checked~.one,#p2:checked~.two,#p3:checked~.three{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;padding:30px 22px;border-radius:22px;box-shadow:0 10px 30px rgba(122,0,18,.1);transition:.3s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card b{display:block;font-size:40px}
+.card h3{color:var(--red);margin:8px 0}
+
+.photo{width:270px;height:310px;margin:30px auto 0;background:#fff;padding:14px 14px 50px;box-shadow:0 20px 40px rgba(122,0,18,.2);transform:rotate(-3deg);position:relative}
+.photo div{width:100%;height:100%;background:url('elebi.jpg') center/cover,linear-gradient(135deg,#ff8a98,#c4001d)}
+.photo span{position:absolute;bottom:10px;left:0;width:100%;font-style:italic;font-size:20px}
+
+.dark{background:linear-gradient(160deg,var(--red),#57000d);color:#fff}
+.dark h2{color:#fff}
+
+/* cake */
+#blow,#open{position:absolute;opacity:0}
+.cake{position:relative;width:240px;height:190px;margin:60px auto 30px}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;border-top:14px solid #fff}
+.l1{bottom:0;width:240px;height:80px;background:#ff5a6e}
+.l2{bottom:80px;width:170px;height:66px;background:#ff8291}
+.candle{position:absolute;bottom:146px;left:114px;width:12px;height:42px;background:repeating-linear-gradient(45deg,#fff 0 6px,#ffd35c 6px 12px)}
+.flame{position:absolute;bottom:188px;left:110px;width:20px;height:30px;background:radial-gradient(circle at 50% 70%,#fff6b0,#ffb200 60%,#ff6a00);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 30px 10px rgba(255,180,0,.5);animation:flicker .3s infinite alternate;transition:.6s}
+.wish{display:none;font-size:22px;margin-top:20px}
+#blow:checked~.cake .flame{opacity:0;transform:translateY(-30px) scale(.2)}
+#blow:checked~.wish{display:block;animation:up .8s both}
+#blow:checked~.blowbtn{display:none}
+.white{background:#fff;color:var(--red)}
+.white:hover{color:#fff}
+
+.letter{display:none;max-width:620px;margin:35px auto 0;background:#fffdf9;color:var(--ink);text-align:left;padding:40px 32px;border-radius:12px;box-shadow:0 25px 50px rgba(122,0,18,.25);border-top:10px solid var(--red)}
+.letter p{margin-bottom:14px}
+#open:checked~.letter{display:block;animation:up .9s both}
+#blow:focus-visible~.blowbtn,#open:focus-visible~.openbtn{outline:3px solid #ffd35c}
+
+footer{background:var(--dark);color:#fff;text-align:center;padding:40px 20px}
+
+@keyframes fall{to{transform:translate(80px,115vh) rotate(540deg)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes beat{50%{transform:scale(1.06)}}
+@keyframes flicker{to{height:34px;margin-left:1px}}
+@media(max-width:700px){h1{position:static}.stage{flex-direction:column}nav{grid-template-columns:1fr;text-align:center;gap:6px}nav .right{display:none}nav .links{justify-content:center}.hero{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+
+<i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+<i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+
+<nav>
+  <div class="links"><a href="#moment">For You</a><a href="#cake">Cake</a><a href="#letter">Letter</a></div>
+  <div class="logo">✧ Ele<i>bi</i></div>
+  <div class="right">One year of us ❤</div>
+</nav>
+
+<header class="hero">
+  <p class="happy">Happy</p>
+  <div class="stage">
+    <h1>Birthday</h1>
+    <svg class="bouquet" viewBox="0 0 400 480" role="img" aria-label="Bouquet of red roses">
+      <defs>
+        <g id="rose">
+          <circle r="38" fill="#a80019"/>
+          <path d="M-36 4C-30 -38 30 -44 36 -2C22 -24 -14 -28 -36 4Z" fill="#e3132f"/>
+          <path d="M-34 10C-24 44 28 42 35 6C18 30 -14 32 -34 10Z" fill="#d20a27"/>
+          <g fill="none" stroke="#ff6b7d" stroke-width="3" stroke-linecap="round">
+            <path d="M-22 2C-20 -24 22 -26 23 0C23 20 -4 27 -13 12C-20 -2 -4 -16 8 -9C18 -1 9 13 -1 8C-7 3 -2 -4 3 -1"/>
+          </g>
+        </g>
+        <path id="leaf" d="M0 0C18 -30 58 -30 78 0C58 28 18 28 0 0Z" fill="#2f6b3a"/>
+      </defs>
+      <path d="M45 120L200 190L355 120L255 420H145Z" fill="#f7c9cf"/>
+      <use href="#leaf" transform="translate(112 195) rotate(195)"/>
+      <use href="#leaf" transform="translate(288 195) rotate(-15)"/>
+      <use href="#leaf" transform="translate(165 110) rotate(245)"/>
+      <use href="#leaf" transform="translate(235 110) rotate(-65)"/>
+      <use href="#rose" x="200" y="88"/>
+      <use href="#rose" x="135" y="122"/>
+      <use href="#rose" x="266" y="122"/>
+      <use href="#rose" x="96" y="180"/>
+      <use href="#rose" x="304" y="180"/>
+      <use href="#rose" x="200" y="155"/>
+      <use href="#rose" x="152" y="208"/>
+      <use href="#rose" x="248" y="208"/>
+      <g fill="#fff">
+        <circle cx="167" cy="120" r="6"/><circle cx="236" cy="112" r="5"/><circle cx="120" cy="155" r="5"/><circle cx="283" cy="150" r="6"/><circle cx="200" cy="216" r="6"/><circle cx="105" cy="222" r="5"/><circle cx="297" cy="220" r="5"/><circle cx="236" cy="170" r="4"/><circle cx="162" cy="170" r="4"/>
+      </g>
+      <path d="M50 160L215 275L165 440H140Z" fill="#c4001d"/>
+      <path d="M350 160L185 275L235 440H260Z" fill="#a50018"/>
+      <path d="M140 345Q200 368 260 345L255 372Q200 394 145 372Z" fill="#fff"/>
+      <path d="M200 368C150 330 135 395 200 372C265 395 250 330 200 368ZM196 374L165 450L188 438L205 376ZM204 374L237 450L214 440L196 376Z" fill="#fff" stroke="#e8a0a9" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="name serif">my dear Elebi</div>
+  <a class="btn" href="#moment">Open your surprise ›</a>
+</header>
+
+<section id="moment">
+  <h2>What's the moment?</h2>
+  <p>Pick one, Elebi 👇</p>
+  <input class="pick" type="radio" name="m" id="p1" checked>
+  <input class="pick" type="radio" name="m" id="p2">
+  <input class="pick" type="radio" name="m" id="p3">
+  <div class="chips">
+    <label for="p1">🌹 Why you're special</label>
+    <label for="p2">🍛 Elebi menu</label>
+    <label for="p3">🎁 My wishes</label>
+  </div>
+
+  <div class="panel one">
+    <div class="cards">
+      <div class="card"><b>😊</b><h3>You are nice</h3><p>Your good heart makes people feel happy and free.</p></div>
+      <div class="card"><b>🤝</b><h3>You are my person</h3><p>My best friend. The one I am so glad to have.</p></div>
+      <div class="card"><b>✨</b><h3>You are a blessing</h3><p>One of the best things that ever happened in my life.</p></div>
+    </div>
+  </div>
+
+  <div class="panel two">
+    <div class="cards">
+      <div class="card"><b>🍚</b><h3>Jollof rice</h3><p>Big plate. No small one for Elebi.</p></div>
+      <div class="card"><b>🍗</b><h3>Chicken</h3><p>Two pieces, because you never chop!</p></div>
+      <div class="card"><b>🎂</b><h3>Cake</h3><p>You can have the first slice. And the second.</p></div>
+    </div>
+  </div>
+
+  <div class="panel three">
+    <div class="cards">
+      <div class="card"><b>🙏</b><h3>Long life</h3><p>May you see many more years in good health.</p></div>
+      <div class="card"><b>💰</b><h3>Big wins</h3><p>May money and good news find you this year.</p></div>
+      <div class="card"><b>💖</b><h3>Plenty joy</h3><p>May you laugh more than you cry. Always.</p></div>
+    </div>
+  </div>
+
+  <div class="photo"><div></div><span class="serif">Birthday girl ❤</span></div>
+</section>
+
+<section class="dark" id="cake">
+  <h2>Make a wish, Elebi</h2>
+  <p>Close your eyes, then blow the candle.</p>
+  <input type="checkbox" id="blow">
+  <div class="cake">
+    <div class="layer l1"></div><div class="layer l2"></div>
+    <div class="candle"></div><div class="flame"></div>
+  </div>
+  <label class="btn white blowbtn" for="blow">Blow the candle 🌬️</label>
+  <p class="wish serif">Yay!! 🎉 May all your wishes come true. Now you can chop!</p>
+</section>
+
+<section id="letter">
+  <h2>I wrote you something</h2>
+  <input type="checkbox" id="open">
+  <label class="btn openbtn" for="open">💌 Open / close letter</label>
+  <div class="letter">
+    <p class="serif" style="font-size:26px;color:var(--red)">Dear Elebi,</p>
+    <p>Happy birthday my best friend!</p>
+    <p>We are about to make one year, and I just want to say thank you. You are a nice person and you are one of the best things that has happened in my life.</p>
+    <p>Thank you for being you. I pray this new age bring you joy, peace, good health and plenty food 😄</p>
+    <p>I am happy to have you, today and always.</p>
+    <p class="serif" style="font-size:22px">Love,<br>Your best friend ❤</p>
+  </div>
+</section>
+
+<footer>
+  <p class="serif" style="font-size:28px">Happy Birthday, Elebi ❤</p>
+  <p>Made with love, just for you.</p>
+</footer>
+
+</body>
+</html>
